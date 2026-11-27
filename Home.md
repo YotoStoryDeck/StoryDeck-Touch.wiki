@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/storydeck-icon.svg" alt="StoryDeck Logo" width="96" height="96">
+</p>
+
 # Welcome to StoryDeck Touch
 
 **StoryDeck Touch** is the child-friendly touch-screen hardware client and browser-based companion appliance for the StoryDeck audio ecosystem. Designed primarily for the **Waveshare 4.3" ESP32-S3 Touch Display** (800×480 capacitive touch), StoryDeck Touch provides young children with a physical tactile jukebox to browse their audiobooks, podcasts, and music cards with intuitive controls, high-contrast visual cues, and zero commercial distractions.
