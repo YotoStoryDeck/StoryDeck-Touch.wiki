@@ -37,7 +37,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **Server Requirement** | StoryDeck Core Docker container on LAN (`:5055`) | **None** (zero homelab infrastructure) |
 | **Media Sources** | Audiobookshelf audiobooks, podcasts, and Yoto Cards | Official physical & Make-Your-Own (MYO) Yoto Cards only |
-| **Child Profiles** | Centrally provisioned child profile with age curation & room lock | Single household account-wide card library |
+| **Listener Profiles** | Centrally provisioned listener profile with age curation & room lock | Single household account-wide card library |
 | **ESP32 Memory Budget** | Light: plain HTTP REST to local IP; internal SRAM free | Tight: 2 concurrent TLS connections (mbedTLS in PSRAM) |
 | **Network Footprint** | Local LAN only (`192.168.1.xxx`) | Direct internet access to `api.yotoplay.com` & AWS IoT |
 | **Cover Art Caching** | Pre-cached 160×254 RGB565 card tiles (81,280 B) & 210×333 detail covers | Large 638×1011 PNGs downscaled locally to MicroSD |
@@ -52,11 +52,11 @@ In Core Mode, the ESP32-S3 acts as a dedicated thin client. All heavy compute, c
 
 ### Key Architectural Strengths:
 1. **Audiobookshelf Streaming Integration:**
-   - Children can browse and stream your family's self-hosted audiobook collection directly to their bedroom Yoto Player without purchasing retail cards.
+   - Listener can browse and stream your family's self-hosted audiobook collection directly to their bedroom Yoto Player without purchasing retail cards.
 2. **RAM & CPU Efficiency:**
    - The ESP32 does not manage heavy TLS buffers. HTTP calls directly target `http://<core-server-ip>:5055`, keeping internal SRAM open for smooth 60fps LVGL touchscreen animations.
 3. **Proximity & Travel Protection:**
-   - StoryDeck Core verifies whether the bedroom player is physically present on the home Wi-Fi via WAN egress IP matching. If a sibling takes their Yoto Mini on a car trip, bedtime sleep timers at home will not kill playback in the car.
+   - StoryDeck Core verifies whether the bedroom player is physically present on the home Wi-Fi via WAN egress IP matching. If a listener takes their Yoto Mini on a car trip, bedtime sleep timers at home will not kill playback in the car.
 
 ---
 

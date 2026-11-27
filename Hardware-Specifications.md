@@ -82,6 +82,6 @@ storydeck-touch/
 1. **Persistent High-Resolution Cover Cache:**  
    StoryDeck Touch stores decoded RGB565 bitmaps directly on the SD card (`/sd/covers/<card_id>_160.565` for 160×254 thumbnails and `_210.565` for 210×333 detail covers). Without an SD card, book covers must be downloaded and decoded on every boot and viewport scroll, placing load on your home Wi-Fi and causing visual loading delays.
 2. **Flash Wear & NVS Exhaustion Protection:**  
-   In Standalone Mode, parent curation settings, pinned sticky card IDs, and physical ownership tags are stored in `/sd/config/curation.json`. Without an SD card, configuration falls back to the ESP32 internal SPI Flash (NVS), which has restricted storage limits.
+   In Standalone Mode, listener curation settings, pinned sticky card IDs, and physical ownership tags are stored in `/sd/config/curation.json`. Without an SD card, configuration falls back to the ESP32 internal SPI Flash (NVS), which has restricted storage limits.
 3. **Rock-Solid 60 FPS Viewport Scrolling:**  
    Cached MicroSD covers are blitted directly into the 32-slot LRU PSRAM pool (`THUMB_POOL_SIZE 32`) in under 12 ms per tile, completely eliminating network latency stalls during rapid scrolling.

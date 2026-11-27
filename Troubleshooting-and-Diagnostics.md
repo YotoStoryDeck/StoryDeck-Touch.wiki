@@ -111,7 +111,7 @@ flowchart TD
 - **Symptom:** Touch display reports `"Searching for StoryDeck Core..."` indefinitely.
 - **Common Fixes:**
   - **Multicast Reflection:** If your Core server is on a management VLAN (`<mgmt-vlan-cidr>`) and your Touch controller is on an IoT VLAN (`<iot-vlan-cidr>`), verify that **mDNS reflection / Avahi** is enabled on your router.
-  - **Static IP Override:** Access the Grown-Ups Portal or `http://<device-ip>/settings` and manually enter the Core server IP: `http://<core-server-ip>:5055`.
+  - **Static IP Override:** Access the Web Portal or `http://<device-ip>/settings` and manually enter the Core server IP: `http://<core-server-ip>:5055`.
 
 ---
 
@@ -132,7 +132,7 @@ pio device monitor -b 115200
 [TOUCH] GT911 detected at 0x5D (Resolution: 800x480)
 [WIFI] Connected to HomeIoT (IP: <touch-device-ip>, RSSI: -54 dBm)
 [MDNS] Found StoryDeck Core at <core-server-ip>:5055
-[BOOTSTRAP] Authenticated. Token valid. Child Profile: Alex
+[BOOTSTRAP] Authenticated. Token valid. Listener Profile: Alex
 [UI] Catalog loaded: 24 Yoto cards, 18 ABS audiobooks. Rendering home grid.
 ```
 

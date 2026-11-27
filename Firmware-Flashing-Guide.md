@@ -55,20 +55,29 @@ PlatformIO defines three distinct build environments in `platformio.ini`:
 - **`wokwi`**: Desktop web browser simulation target (headless simulation, virtual SD, core URL loopback).
 
 ### 3. Over-The-Air (OTA) Updates
-Once flashed with OTA-capable firmware, subsequent builds can be deployed wirelessly either directly from StoryDeck Core or via PlatformIO:
+> [!IMPORTANT]
+> **Minimum Version & Hardware Requirement:** Wireless OTA updates via the Web Installer and the built-in update checker require **StoryDeck Touch `v0.1.0+`** initially flashed over USB-C on a **Waveshare ESP32-S3-Touch-LCD-4.3B** and connected to Wi-Fi. (Earlier pre-release firmware must update once via USB-C or `/update` first.) OTA updates preserve your saved Wi-Fi credentials, settings, and Yoto login.
 
-#### Option A: StoryDeck Core Web Admin Remote OTA & 1-Click Rollback *(Recommended for Managed Fleets)*
+#### Option A: StoryDeck Core Web Admin Remote OTA & 1-Click Rollback *(With StoryDeck Core)*
 1. Open **Web Admin (`http://<core-ip>:5055/admin`) → Hardware Displays**.
-2. In the **Firmware Repository (Remote OTA)** card, either click **🔄 Check Upstream Releases** to fetch and download official releases directly from `YotoStoryDeck/StoryDeck-Touch` GitHub Releases (with optional pre-release tracking), or click **📦 Upload Firmware (.bin)** (`POST /api/admin/firmware/upload`) to upload a custom compiled `.bin` image with automatic `0xE9` ESP-IDF header & SHA-256 verification.
-3. Open a Touch device's menu and select **🚀 Push Firmware / Rollback** (or click **🚀 Update All Touch** in the toolbar). Core dispatches a pull-based update trigger and displays live flashing progress while the ESP32 pulls `/api/firmware/<version>/firmware.bin`, verifies its SHA-256 checksum, and boots cleanly — automatically rolling back to the prior partition if self-tests fail.
+2. In the **Firmware Repository (Remote OTA)** card, click **🔄 Check Upstream Releases** to download official releases from `YotoStoryDeck/StoryDeck-Touch`, or click **📦 Upload Firmware (.bin)** to upload a custom compiled `firmware.bin`.
+3. Open a Touch device's menu and select **🚀 Push Firmware / Rollback** (or click **🚀 Update All Touch** in the toolbar). Core pushes the update, verifies its SHA-256 checksum, and automatically rolls back if startup self-tests fail.
 
-#### Option B: PlatformIO CLI (`ArduinoOTA`)
+#### Option B: Web Installer OTA & Built-In Update Checker *(Without StoryDeck Core / Standalone Mode)*
+Works in **Standalone Mode** or **Core Mode** using any browser on the same Wi-Fi network—no server or build tools required:
+1. **Via the Web Installer (Wireless Update Tab):** Open the **[StoryDeck Touch Web Installer](https://yotostorydeck.github.io/StoryDeck-Touch/)**, switch to **Wireless Update (OTA)**, enter `storydeck-touch.local` (or your board's IP), and click **Send Update to Device**. Your browser opens the device's confirmation page—enter your 4-digit **Settings PIN** and click **Install Update Now**.
+2. **Via the Device's Settings Page:** StoryDeck Touch checks for new releases automatically on boot and once every 24 hours. Open `http://storydeck-touch.local/settings` (or `http://<device-ip>/settings`), click **Check for Updates**, and click **Install** when an update is available (prompts for your 4-digit **Settings PIN**).
+3. **Manual `.bin` Upload (Fallback for Older Firmware):** Download `firmware.bin` (the application binary—**not** `firmware-merged.bin` or `firmware.factory.bin`) from [Releases](https://github.com/YotoStoryDeck/StoryDeck-Touch/releases), open `http://storydeck-touch.local/update` (or `http://<device-ip>/update`), select **Firmware**, and upload `firmware.bin`.
+
+#### Option C: PlatformIO CLI (`ArduinoOTA` — Without StoryDeck Core)
 ```bash
-pio run -e waveshare-s3-43b-ota -t upload --upload-port <BOARD_IP_OR_MDNS>
+pio run -e waveshare-s3-43b-ota -t upload --upload-port storydeck-touch.local
+# Or target the device's IP directly:
+pio run -e waveshare-s3-43b-ota -t upload --upload-port <DEVICE_IP>
 ```
 
 > [!TIP]
-> If a flash ever fails or bricks USB enumeration, unplug the USB-C cable, hold the board's physical **BOOT** button, plug the cable back in, release the button, and re-run `pio run -e waveshare-s3-43b -t upload`.
+> If a flash ever fails or bricks USB enumeration, unplug the USB-C cable, hold the board's physical **BOOT** button, plug the cable back in, release the button, and re-flash over USB-C via the Web Flasher or `pio run -e waveshare-s3-43b -t upload`.
 
 ---
 
@@ -109,13 +118,13 @@ Under the **Public Client with PKCE** architecture:
    - Your phone redirects to `login.yotoplay.com`. Log in and tap **Approve**.
    - Yoto redirects back, and the controller captures the authorization code via PKCE and acquires the rotating `refresh_token`.
 4. **Instant Activation:**
-   - The board writes the tokens to NVS (`yoto` namespace), reboots, and immediately begins loading your child's card library!
+   - The board writes the tokens to NVS (`yoto` namespace), reboots, and immediately begins loading your listener's card library!
 
 ---
 
 ## 5. Setup Workflow: StoryDeck Core Mode (Managed Homelab)
 
-In Core Mode, all cloud authentication, Audiobookshelf streaming, and child profile curation are delegated to your self-hosted StoryDeck Core server (`:5055`). The Touch display operates as a zero-credential, high-speed thin client.
+In Core Mode, all cloud authentication, Audiobookshelf streaming, and listener profile curation are delegated to your self-hosted StoryDeck Core server (`:5055`). The Touch display operates as a zero-credential, high-speed thin client.
 
 ```mermaid
 flowchart LR
@@ -140,8 +149,8 @@ flowchart LR
    - Open your browser to the StoryDeck Core Web Admin (`http://<core-ip>:5055/admin`).
    - Navigate to the **Hardware Displays** tab.
    - You will see the pending display listed under **Quarantined / Unpaired Devices** with its MAC address and IP.
-   - Select the child profile to assign (e.g. *Alex*), assign a friendly room name, and click **Approve Display**.
-5. **Instant Activation:** The display polls every 10 seconds. Upon approval (`HTTP 200`), StoryDeck Core issues a rotating JWT access token. The display automatically dismisses the pairing screen and loads the child's personalized catalog, including both Yoto Cards and self-hosted Audiobookshelf titles!
+   - Select the listener profile to assign (e.g. *Alex*), assign a friendly room name, and click **Approve Display**.
+5. **Instant Activation:** The display polls every 10 seconds. Upon approval (`HTTP 200`), StoryDeck Core issues a rotating JWT access token. The display automatically dismisses the pairing screen and loads the listener's personalized catalog, including both Yoto Cards and self-hosted Audiobookshelf titles!
 
 ---
 

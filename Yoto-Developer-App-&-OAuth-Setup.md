@@ -42,7 +42,7 @@ flowchart LR
 
 ## 🛠️ 2. Step 1: Register Developer App at yoto.dev
 
-1. Navigate to the **[Yoto Developer Dashboard](https://dashboard.yoto.dev)** and sign in with the primary Yoto parent account managing your household players.
+1. Navigate to the **[Yoto Developer Dashboard](https://dashboard.yoto.dev)** and sign in with the primary Yoto listener account managing your household players.
 2. Click **Create Application**.
 3. Choose **Public Client**.
    > [!IMPORTANT]
